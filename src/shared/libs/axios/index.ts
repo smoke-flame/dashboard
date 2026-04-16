@@ -1,7 +1,8 @@
 import axios, { type AxiosRequestHeaders } from 'axios';
+import { config } from "@shared/constants/config.ts";
 
 const axiosInstance = axios.create({
-	baseURL: process.env.REACT_APP_BACKEND_URL,
+	baseURL: config.apiUrl,
 });
 
 
@@ -11,6 +12,8 @@ axiosInstance.interceptors.request.use(
 			// eslint-disable-next-line
 			config.headers = {} as AxiosRequestHeaders;
 		}
+        config.headers.Accept = 'application/json';
+        config.headers.Authorization = `Bearer ${config.apiKey}`;
 
 		return config;
 	},
