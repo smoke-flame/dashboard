@@ -1,10 +1,14 @@
 import React from 'react';
 import { Link } from "react-router-dom";
 import { routes } from "@shared/constants/routes";
+import { useAppSelector } from "@shared/hooks";
 
 const Header = () => {
+
+    const { usdBalance, btcBalance } = useAppSelector(state => state.dashboard);
+
     return (
-        <header className="flex justify-between items-center">
+        <header className="flex justify-between items-center py-3 text-xs md:text-md">
             <Link to={routes.home}>
                 <svg width="56" height="52" viewBox="0 0 56 52" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -12,7 +16,13 @@ const Header = () => {
                         fill="#009CB7"/>
                 </svg>
             </Link>
-            <span>balance</span>
+            <div className="flex flex-col justify-end text-right">
+                <div>
+                    <p>Available</p>
+                    <p>{btcBalance} <b>BTC</b></p>
+                    <p>{usdBalance} <b>$</b></p>
+                </div>
+            </div>
         </header>
     );
 };

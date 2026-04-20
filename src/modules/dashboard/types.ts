@@ -2,6 +2,7 @@ import type { CoinInterval } from "@shared/types";
 
 interface IDashboardService {
     getBTCHistory: (interval: CoinInterval) => Promise<IHistoryItem>;
+    getBTCRate: () => Promise<IRate>;
 }
 
 interface IHistoryItem {
@@ -9,6 +10,14 @@ interface IHistoryItem {
     priceUsd: string,
     time: number,
     date: string
+}
+
+interface IRate {
+    id: string,
+    symbol: string,
+    currencySymbol: string,
+    rateUsd: string,
+    type: string,
 }
 
 interface ITradeContract {
@@ -22,4 +31,4 @@ enum TRANSACTION_TYPE {
 }
 export { TRANSACTION_TYPE }
 
-export type { IDashboardService, IHistoryItem, ITradeContract }
+export type { IDashboardService, IHistoryItem, ITradeContract, IRate }
