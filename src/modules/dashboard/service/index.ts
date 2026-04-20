@@ -8,7 +8,8 @@ class DashboardService implements IDashboardService {
         const ONE_DAY_MS = 86400000;
         const startDate = Date.now() - ONE_DAY_MS;
         const endDate = Date.now();
-        return (await axiosInstance.get<APIResponse<IHistoryItem>>(`${api.getBTCHistory}?interval=${interval}&start=${startDate}&end=${endDate}`)).data.data;
+        const data = (await axiosInstance.get<APIResponse<IHistoryItem>>(`${api.getBTCHistory}?interval=${interval}&start=${startDate}&end=${endDate}`)).data.data;
+        return data.map(item => ({...item, priceUsd: Number(item.priceUsd)}))
     }
 }
 
