@@ -25,10 +25,18 @@ interface ITradeContract {
     usd: number,
 }
 
+interface ITradeHistory {
+    type: TRANSACTION_TYPE
+    time: string,
+    btcValue: number,
+    usdValue: number,
+}
+
+
 enum TRANSACTION_TYPE {
     BUY = 'buy',
     SELL = 'sell'
 }
 export { TRANSACTION_TYPE }
 
-export type { IDashboardService, IHistoryItem, ITradeContract, IRate }
+export type { IDashboardService, IHistoryItem, ITradeContract, IRate, ITradeHistory }

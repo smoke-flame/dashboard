@@ -1,5 +1,6 @@
 import axios, { type AxiosRequestHeaders } from 'axios';
 import { config } from "@shared/constants/config.ts";
+import { toast } from "react-toastify";
 
 const axiosInstance = axios.create({
 	baseURL: config.apiUrl,
@@ -27,7 +28,16 @@ axiosInstance.interceptors.response.use(
 	async error => {
 
 		const errorResponse: Error = error.response.data;
-        console.log(errorResponse)
+        toast.error(errorResponse.message, {
+            position: 'top-right',
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: 0,
+            theme: 'light',
+        });
 
 		return await Promise.reject(error);
 	},
