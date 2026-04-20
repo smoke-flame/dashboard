@@ -51,7 +51,7 @@ const Dashboard = () => {
         if(showModal) toggleModal()
     }
 
-    useEffect(initApp, []);
+    useEffect(initApp, [dispatch]);
 
 
     return (

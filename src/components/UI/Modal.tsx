@@ -21,9 +21,8 @@ const Modal: FC<IProps> = ({ children, show, onClose }) => {
     );
 
     useEffect(() => {
-        show
-            ? document.body.classList.add('overflow-hidden')
-            : document.body.classList.remove('overflow-hidden');
+        if(show)document.body.classList.add('overflow-hidden')
+        else  document.body.classList.remove('overflow-hidden');
     }, [show]);
 
     return (

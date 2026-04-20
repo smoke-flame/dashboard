@@ -10,7 +10,6 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
 	config => {
 		if (!config.headers) {
-			// eslint-disable-next-line
 			config.headers = {} as AxiosRequestHeaders;
 		}
         config.headers.Accept = 'application/json';

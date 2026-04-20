@@ -7,6 +7,7 @@ class LocalStorageService implements ILocaStorageService {
 		try {
 			return item ? JSON.parse(item) : null;
 		} catch (e) {
+            console.error(e);
 			return item as T;
 		}
 	}

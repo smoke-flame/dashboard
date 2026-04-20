@@ -16,7 +16,7 @@ const Form:FC<IProps> = ({ onSubmit, rate }) => {
         watch,
         setValue,
     } = useForm<ITradeContract>();
-    const watcher = watch();
+    const { btc, usd } = watch();
 
     const updateBTC = (event: FormEvent<HTMLInputElement>) => {
         const btcValue = Number(event.currentTarget.value) / rate;
@@ -32,8 +32,8 @@ const Form:FC<IProps> = ({ onSubmit, rate }) => {
             <Input onInput={updateBTC} label="USD" wrapperClassName="mb-3" {...register("usd")} />
             <Input onInput={updateUSD} label="BTC" wrapperClassName="mb-6" {...register("btc")} />
             <div className="flex items-center gap-6">
-                <Button disabled={!watcher.usd || !watcher.btc} className="w-full" onClick={handleSubmit(onSubmit.bind(null, TRANSACTION_TYPE.BUY))}>Buy</Button>
-                <Button disabled={!watcher.usd || !watcher.btc} className="w-full" onClick={handleSubmit(onSubmit.bind(null, TRANSACTION_TYPE.SELL))}>Sell</Button>
+                <Button disabled={!usd || !btc} className="w-full" onClick={handleSubmit(onSubmit.bind(null, TRANSACTION_TYPE.BUY))}>Buy</Button>
+                <Button disabled={!usd || !btc} className="w-full" onClick={handleSubmit(onSubmit.bind(null, TRANSACTION_TYPE.SELL))}>Sell</Button>
             </div>
         </form>
     );

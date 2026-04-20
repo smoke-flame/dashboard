@@ -2,7 +2,7 @@ import React, { type ButtonHTMLAttributes, forwardRef, type ForwardRefRenderFunc
 import clsx from 'clsx';
 
 const Button: ForwardRefRenderFunction<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>> = (
-    { type = 'button', children, className, ...rest },
+    {  children, className, ...rest },
     ref,
 ) => {
     return (
