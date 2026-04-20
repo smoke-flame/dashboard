@@ -19,4 +19,9 @@ export default defineConfig({
             '@shared': path.resolve(__dirname, './src/shared'),
         },
     },
+    test: {
+        globals: true,
+        environment: "jsdom",
+        setupFiles: "./src/tests/setup.ts",
+    },
 })
