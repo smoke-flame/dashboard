@@ -11,4 +11,15 @@ interface IHistoryItem {
     date: string
 }
 
-export type { IDashboardService, IHistoryItem }
+interface ITradeContract {
+    btc: number,
+    usd: number,
+}
+
+enum TRANSACTION_TYPE {
+    BUY = 'buy',
+    SELL = 'sell'
+}
+export { TRANSACTION_TYPE }
+
+export type { IDashboardService, IHistoryItem, ITradeContract }

@@ -11,7 +11,7 @@ const Button: ForwardRefRenderFunction<HTMLButtonElement, ButtonHTMLAttributes<H
             {...rest}
             className={clsx(
                 className,
-                'disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer inline-flex items-center p-3 relative duration-200 bg-main font-medium text-white rounded-md',
+                'disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer inline-block text-center items-center p-3 relative duration-200 bg-main font-medium text-white rounded-md',
             )}>
             {children}
         </button>
