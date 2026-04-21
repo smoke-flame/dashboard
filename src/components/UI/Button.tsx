@@ -1,8 +1,8 @@
-import React, { type ButtonHTMLAttributes, forwardRef, type ForwardRefRenderFunction } from 'react';
+import { type ButtonHTMLAttributes, forwardRef, type ForwardRefRenderFunction } from 'react';
 import clsx from 'clsx';
 
 const Button: ForwardRefRenderFunction<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>> = (
-    {  children, className, ...rest },
+    { children, className, ...rest },
     ref,
 ) => {
     return (

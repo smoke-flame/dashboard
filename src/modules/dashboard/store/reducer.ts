@@ -1,9 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import type { IHistoryItem, ITradeHistory } from "../types.ts";
-import { localStorageKeys, localStorageService } from "@shared/utils/localStorage";
 import { TRANSACTION_TYPE } from "../types.ts";
-import { exchangeCurrencyAction } from "./actions.ts";
 
 
 interface IState {
@@ -13,6 +11,7 @@ interface IState {
     pricesHistory: IHistoryItem[];
     exchangeHistory: ITradeHistory[]
 }
+
 const initialState: IState = {
     usdBalance: 0,
     btcBalance: 0,
@@ -22,18 +21,16 @@ const initialState: IState = {
 };
 
 export const dashboardSlice = createSlice({
-	name: 'dashboard',
-	initialState,
-	reducers: {
+    name: 'dashboard',
+    initialState,
+    reducers: {
         setHistory(state, { payload }: PayloadAction<IHistoryItem[]>) {
             state.pricesHistory = payload;
         },
         setUsdBalance(state, { payload }: PayloadAction<number>) {
-            localStorageService.set<string>(localStorageKeys.USD_BALANCE, payload)
             state.usdBalance = Number(payload);
         },
         setBtcBalance(state, { payload }: PayloadAction<number>) {
-            localStorageService.set<string>(localStorageKeys.BTC_BALANCE, payload)
             state.btcBalance = Number(payload);
         },
         setBtcRate(state, { payload }: PayloadAction<number>) {
@@ -43,7 +40,7 @@ export const dashboardSlice = createSlice({
             state.exchangeHistory = payload;
         },
         exchangeCurrency(state, { payload }: PayloadAction<ITradeHistory>) {
-            if(payload.type === TRANSACTION_TYPE.SELL) {
+            if (payload.type === TRANSACTION_TYPE.SELL) {
                 setUsdBalance(state.usdBalance += Number(payload.usdValue))
                 setBtcBalance(state.btcBalance -= Number(payload.btcValue))
             } else {
@@ -52,13 +49,7 @@ export const dashboardSlice = createSlice({
             }
             state.exchangeHistory = [...state.exchangeHistory, payload]
         },
-	},
-	extraReducers: builder => {
-        builder.addCase(exchangeCurrencyAction.fulfilled, state => {
-            localStorageService.set<string>(localStorageKeys.USD_BALANCE, state.usdBalance)
-            localStorageService.set<string>(localStorageKeys.BTC_BALANCE, state.btcBalance)
-        });
-	},
+    },
 });
 
 export const {

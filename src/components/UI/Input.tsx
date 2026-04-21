@@ -1,9 +1,6 @@
-import React, {
-    forwardRef,
-    type ForwardRefRenderFunction,
-    type InputHTMLAttributes,
-} from 'react';
+import { forwardRef, type ForwardRefRenderFunction, type InputHTMLAttributes, } from 'react';
 import clsx from 'clsx';
+
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
     wrapperClassName?: string;

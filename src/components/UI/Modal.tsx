@@ -1,10 +1,4 @@
-import React, {
-    type FC,
-    type ReactNode,
-    useCallback,
-    type MouseEvent,
-    useEffect,
-} from 'react';
+import { type FC, type MouseEvent, type ReactNode, useCallback, useEffect, } from 'react';
 import clsx from 'clsx';
 
 interface IProps {
@@ -12,6 +6,7 @@ interface IProps {
     children: ReactNode;
     onClose: () => void;
 }
+
 const Modal: FC<IProps> = ({ children, show, onClose }) => {
     const handleClickOut = useCallback(
         (e: MouseEvent) => {
@@ -21,8 +16,8 @@ const Modal: FC<IProps> = ({ children, show, onClose }) => {
     );
 
     useEffect(() => {
-        if(show)document.body.classList.add('overflow-hidden')
-        else  document.body.classList.remove('overflow-hidden');
+        if (show) document.body.classList.add('overflow-hidden')
+        else document.body.classList.remove('overflow-hidden');
     }, [show]);
 
     return (

@@ -1,5 +1,5 @@
-import { vi } from 'vitest';
-import {render, screen} from '@testing-library/react'
+import { expect, test, vi } from 'vitest';
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom'
 import Form from "../modules/dashboard/components/Form.tsx";
@@ -8,7 +8,7 @@ test('submits the form', async () => {
     const user = userEvent.setup();
     const mockOnSubmit = vi.fn();
 
-    render(<Form onSubmit={mockOnSubmit} rate={2} />);
+    render(<Form onSubmit={mockOnSubmit} rate={2}/>);
 
     const usdInput = screen.getByTestId('USD');
     const btcInput = screen.getByTestId('BTC');

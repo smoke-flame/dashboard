@@ -1,13 +1,13 @@
 import type { CoinInterval } from "@shared/types";
 
 interface IDashboardService {
-    getBTCHistory: (interval: CoinInterval) => Promise<IHistoryItem>;
+    getBTCHistory: (interval: CoinInterval) => Promise<IHistoryItem[]>;
     getBTCRate: () => Promise<IRate>;
 }
 
 interface IHistoryItem {
     circulatingSupply: number,
-    priceUsd: string,
+    priceUsd: number,
     time: number,
     date: string
 }
@@ -33,10 +33,12 @@ interface ITradeHistory {
 }
 
 
-enum TRANSACTION_TYPE {
-    BUY = 'buy',
-    SELL = 'sell'
-}
+const TRANSACTION_TYPE = {
+    BUY: 'buy',
+    SELL: 'sell'
+} as const;
+type TRANSACTION_TYPE = (typeof TRANSACTION_TYPE)[keyof typeof TRANSACTION_TYPE];
+
 export { TRANSACTION_TYPE }
 
 export type { IDashboardService, IHistoryItem, ITradeContract, IRate, ITradeHistory }

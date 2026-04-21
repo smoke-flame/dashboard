@@ -1,5 +1,5 @@
-import React, { FC, FormEvent } from 'react';
-import {  useForm } from "react-hook-form";
+import type { FC, FormEvent } from 'react';
+import { useForm } from "react-hook-form";
 import { Button, Input } from "@components/UI";
 import type { ITradeContract } from "../types.ts";
 import { TRANSACTION_TYPE } from "../types.ts";
@@ -8,7 +8,8 @@ interface IProps {
     onSubmit: (type: TRANSACTION_TYPE, data: ITradeContract) => void;
     rate: number
 }
-const Form:FC<IProps> = ({ onSubmit, rate }) => {
+
+const Form: FC<IProps> = ({ onSubmit, rate }) => {
 
     const {
         register,
@@ -29,8 +30,8 @@ const Form:FC<IProps> = ({ onSubmit, rate }) => {
 
     const handleFormSubmit = (type: TRANSACTION_TYPE, data: ITradeContract) => {
         onSubmit(type, {
-            usd: Number(usd),
-            btc: Number(btc),
+            usd: Number(data.usd),
+            btc: Number(data.btc),
         });
     }
 
@@ -39,8 +40,10 @@ const Form:FC<IProps> = ({ onSubmit, rate }) => {
             <Input data-testid="USD" onInput={updateBTC} label="USD" wrapperClassName="mb-3" {...register("usd")} />
             <Input data-testid="BTC" onInput={updateUSD} label="BTC" wrapperClassName="mb-6" {...register("btc")} />
             <div className="flex items-center gap-6">
-                <Button data-testid="buy" disabled={!usd || !btc} className="w-full" onClick={handleSubmit(handleFormSubmit.bind(null, TRANSACTION_TYPE.BUY))}>Buy</Button>
-                <Button data-testid="sell" disabled={!usd || !btc} className="w-full" onClick={handleSubmit(handleFormSubmit.bind(null, TRANSACTION_TYPE.SELL))}>Sell</Button>
+                <Button data-testid="buy" disabled={!usd || !btc} className="w-full"
+                        onClick={handleSubmit(handleFormSubmit.bind(null, TRANSACTION_TYPE.BUY))}>Buy</Button>
+                <Button data-testid="sell" disabled={!usd || !btc} className="w-full"
+                        onClick={handleSubmit(handleFormSubmit.bind(null, TRANSACTION_TYPE.SELL))}>Sell</Button>
             </div>
         </form>
     );
